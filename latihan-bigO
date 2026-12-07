@@ -1,0 +1,34 @@
+# input
+
+data = list(range(1, 100001))  # 100 data, sudah terurut
+target = int(input("Masukkan angka yang dicari (1-100): "))
+
+# proses
+
+# Linear Search
+langkah_linear = 0
+indeks_linear = -1
+for i in range(len(data)):
+    langkah_linear += 1
+    if data[i] == target:
+        idx_linear = i
+        break
+
+# Binary Search
+kiri = 0
+kanan = len(data) - 1
+langkah_binary = 0
+idx_binary = -1
+while kiri <= kanan:
+    langkah_binary += 1
+    tengah = (kiri + kanan) // 2
+    if data[tengah] == target:
+        idx_binary = tengah
+        break
+    elif data[tengah] < target:
+        kiri = tengah + 1
+    else:
+        kanan = tengah - 1
+
+print("Linear Search :", "indeks", idx_linear, "|", langkah_linear, "langkah")
+print("Binary Search :", "indeks", idx_binary, "|", langkah_binary, "langkah")
